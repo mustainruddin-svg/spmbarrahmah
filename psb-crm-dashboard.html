@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CRM PSB — Dashboard Ar-Rahmah 2027/2028</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sky: #00A8E8;
+    --sky-dark: #0087BF;
+    --sky-light: #E8F7FD;
+    --gold: #C9A84C;
+    --gold-light: #FDF5E0;
+    --white: #FFFFFF;
+    --gray-50: #F9FAFB;
+    --gray-100: #F3F4F6;
+    --gray-200: #E5E7EB;
+    --gray-400: #9CA3AF;
+    --gray-600: #4B5563;
+    --gray-800: #1F2937;
+    --dark: #0D1B2A;
+    --green: #10B981;
+    --green-light: #ECFDF5;
+    --yellow: #F59E0B;
+    --yellow-light: #FFFBEB;
+    --red: #EF4444;
+    --red-light: #FEF2F2;
+    --purple: #8B5CF6;
+    --purple-light: #F5F3FF;
+    --radius: 12px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: var(--gray-50);
+    color: var(--gray-800);
+    min-height: 100vh;
+  }
+
+  /* ── SIDEBAR ── */
+  .sidebar {
+    position: fixed;
+    left: 0; top: 0; bottom: 0;
+    width: 240px;
+    background: var(--dark);
+    display: flex;
+    flex-direction: column;
+    z-index: 100;
+    transition: transform 0.3s ease;
+  }
+
+  .sidebar-logo {
+    padding: 28px 20px 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+  }
+
+  .sidebar-logo .logo-icon {
+    font-size: 28px;
+    margin-bottom: 8px;
+  }
+
+  .sidebar-logo h2 {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.3;
+  }
+
+  .sidebar-logo p {
+    font-size: 11px;
+    color: rgba(255,255,255,0.4);
+    margin-top: 4px;
+  }
+
+  .sidebar-nav {
+    flex: 1;
+    padding: 16px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .nav-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.25);
+    padding: 12px 8px 6px;
+  }
+
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    color: rgba(255,255,255,0.55);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-decoration: none;
+  }
+
+  .nav-item:hover, .nav-item.active {
+    background: rgba(255,255,255,0.07);
+    color: var(--white);
+  }
+
+  .nav-item.active { background: rgba(0,168,232,0.15); color: var(--sky); }
+  .nav-item .nav-icon { font-size: 16px; width: 20px; text-align: center; }
+  .nav-badge {
+    margin-left: auto;
+    background: var(--sky);
+    color: var(--white);
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 100px;
+    min-width: 20px;
+    text-align: center;
+  }
+
+  .sidebar-footer {
+    padding: 16px;
+    border-top: 1px solid rgba(255,255,255,0.07);
+    font-size: 11px;
+    color: rgba(255,255,255,0.25);
+    text-align: center;
+  }
+
+  /* ── MAIN ── */
+  .main {
+    margin-left: 240px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ── TOPBAR ── */
+  .topbar {
+    background: var(--white);
+    border-bottom: 1px solid var(--gray-200);
+    padding: 0 28px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+
+  .topbar-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--dark);
+  }
+
+  .topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .btn-sync {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    background: var(--sky);
+    color: var(--white);
+    border: none;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 9px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .btn-sync:hover { background: var(--sky-dark); }
+  .btn-sync.loading { opacity: 0.7; pointer-events: none; }
+
+  .avatar {
+    width: 36px; height: 36px;
+    background: linear-gradient(135deg, var(--sky), var(--sky-dark));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--white);
+  }
+
+  /* ── CONTENT ── */
+  .content { padding: 28px; flex: 1; }
+
+  /* ── STATS ── */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+
+  .stat-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 20px;
+    border: 1px solid var(--gray-200);
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    transition: all 0.2s ease;
+  }
+
+  .stat-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.06); transform: translateY(-2px); }
+
+  .stat-icon {
+    width: 44px; height: 44px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+
+  .stat-icon.blue { background: var(--sky-light); }
+  .stat-icon.green { background: var(--green-light); }
+  .stat-icon.yellow { background: var(--yellow-light); }
+  .stat-icon.purple { background: var(--purple-light); }
+  .stat-icon.red { background: var(--red-light); }
+
+  .stat-info .stat-val {
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--dark);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .stat-info .stat-label {
+    font-size: 12px;
+    color: var(--gray-600);
+    font-weight: 500;
+  }
+
+  /* ── FILTERS ── */
+  .filters-bar {
+    background: var(--white);
+    border-radius: var(--radius);
+    border: 1px solid var(--gray-200);
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+  }
+
+  .filter-search {
+    flex: 1;
+    min-width: 200px;
+    position: relative;
+  }
+
+  .filter-search input {
+    width: 100%;
+    padding: 9px 14px 9px 36px;
+    border: 1.5px solid var(--gray-200);
+    border-radius: 8px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .filter-search input:focus { border-color: var(--sky); }
+  .filter-search .search-icon {
+    position: absolute;
+    left: 11px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--gray-400);
+    font-size: 14px;
+  }
+
+  .filter-select {
+    padding: 9px 32px 9px 12px;
+    border: 1.5px solid var(--gray-200);
+    border-radius: 8px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 13px;
+    color: var(--gray-800);
+    outline: none;
+    background: var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%239CA3AF' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 10px center;
+    appearance: none;
+    cursor: pointer;
+    transition: border-color 0.2s;
+  }
+
+  .filter-select:focus { border-color: var(--sky); }
+
+  .btn-export {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--green);
+    color: var(--white);
+    border: none;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 9px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+  }
+  .btn-export:hover { background: #059669; }
+
+  /* ── TABLE ── */
+  .table-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    border: 1px solid var(--gray-200);
+    overflow: hidden;
+  }
+
+  .table-header {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--gray-200);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .table-header h3 {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--dark);
+  }
+
+  .table-count {
+    font-size: 12px;
+    color: var(--gray-400);
+    background: var(--gray-100);
+    padding: 4px 10px;
+    border-radius: 100px;
+  }
+
+  .table-wrap { overflow-x: auto; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  thead th {
+    padding: 12px 16px;
+    text-align: left;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: var(--gray-400);
+    background: var(--gray-50);
+    border-bottom: 1px solid var(--gray-200);
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  thead th:hover { color: var(--sky); }
+
+  tbody tr {
+    border-bottom: 1px solid var(--gray-100);
+    transition: background 0.15s;
+  }
+
+  tbody tr:hover { background: var(--gray-50); }
+  tbody tr:last-child { border-bottom: none; }
+
+  td {
+    padding: 13px 16px;
+    font-size: 13px;
+    vertical-align: middle;
+  }
+
+  .td-reg {
+    font-family: monospace;
+    font-size: 12px;
+    color: var(--sky-dark);
+    font-weight: 600;
+    background: var(--sky-light);
+    padding: 4px 8px;
+    border-radius: 6px;
+    white-space: nowrap;
+  }
+
+  .unit-badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 100px;
+    white-space: nowrap;
+  }
+
+  .unit-PAUD { background: #FFF3CD; color: #856404; }
+  .unit-SDIT { background: var(--sky-light); color: var(--sky-dark); }
+  .unit-SMPIT { background: var(--purple-light); color: var(--purple); }
+  .unit-SMAIT { background: var(--green-light); color: #065F46; }
+
+  .status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 100px;
+    cursor: pointer;
+    border: none;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    white-space: nowrap;
+  }
+
+  .status-Baru { background: var(--sky-light); color: var(--sky-dark); }
+  .status-Dihubungi { background: var(--yellow-light); color: #92400E; }
+  .status-Seleksi { background: var(--purple-light); color: var(--purple); }
+  .status-Diterima { background: var(--green-light); color: #065F46; }
+  .status-Tidak { background: var(--red-light); color: var(--red); }
+
+  .action-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: transparent;
+    border: 1px solid var(--gray-200);
+    border-radius: 6px;
+    padding: 6px 10px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--gray-600);
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s;
+    margin-right: 4px;
+    white-space: nowrap;
+  }
+
+  .action-btn:hover { background: var(--gray-100); }
+  .action-btn.wa { border-color: #25D366; color: #25D366; }
+  .action-btn.wa:hover { background: #F0FFF4; }
+
+  /* Empty state */
+  .empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--gray-400);
+  }
+
+  .empty-state .empty-icon { font-size: 48px; margin-bottom: 12px; }
+  .empty-state p { font-size: 14px; }
+
+  /* ── MODAL ── */
+  .modal-overlay {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.5);
+    backdrop-filter: blur(4px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 20px;
+  }
+
+  .modal-overlay.show { display: flex; }
+
+  .modal {
+    background: var(--white);
+    border-radius: 20px;
+    max-width: 560px;
+    width: 100%;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+    overflow: hidden;
+    animation: slideUp 0.3s ease;
+  }
+
+  @keyframes slideUp {
+    from { opacity:0; transform: translateY(20px); }
+    to { opacity:1; transform: translateY(0); }
+  }
+
+  .modal-header {
+    background: linear-gradient(135deg, var(--dark), #0a3a5c);
+    padding: 24px 24px 20px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+  }
+
+  .modal-header h3 { font-size: 16px; font-weight: 700; color: var(--white); }
+  .modal-header p { font-size: 12px; color: rgba(255,255,255,0.5); margin-top: 4px; }
+
+  .modal-close {
+    background: rgba(255,255,255,0.1);
+    border: none;
+    color: var(--white);
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+  }
+
+  .modal-close:hover { background: rgba(255,255,255,0.2); }
+
+  .modal-body { padding: 24px; }
+
+  .detail-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+
+  .detail-item .dlabel {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: var(--gray-400);
+    margin-bottom: 4px;
+  }
+
+  .detail-item .dval {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--dark);
+  }
+
+  .detail-item.full { grid-column: 1 / -1; }
+
+  .status-changer {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--gray-200);
+  }
+
+  .status-btn {
+    flex: 1;
+    min-width: 80px;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1.5px solid var(--gray-200);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.2s;
+    background: var(--white);
+    color: var(--gray-600);
+  }
+
+  .status-btn:hover { border-color: var(--sky); color: var(--sky); }
+  .status-btn.selected { background: var(--sky); color: var(--white); border-color: var(--sky); }
+
+  .modal-footer {
+    padding: 16px 24px;
+    background: var(--gray-50);
+    border-top: 1px solid var(--gray-200);
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+  }
+
+  .btn-modal-wa {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #25D366;
+    color: var(--white);
+    border: none;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 10px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+
+  .btn-modal-wa:hover { background: #20bb5a; }
+
+  .btn-modal-save {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--sky);
+    color: var(--white);
+    border: none;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 10px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .btn-modal-save:hover { background: var(--sky-dark); }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: var(--dark);
+    color: var(--white);
+    padding: 14px 20px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    display: none;
+    align-items: center;
+    gap: 10px;
+    z-index: 9999;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+    animation: slideRight 0.3s ease;
+  }
+
+  .toast.show { display: flex; }
+
+  @keyframes slideRight {
+    from { opacity:0; transform: translateX(20px); }
+    to { opacity:1; transform: translateX(0); }
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .sidebar { transform: translateX(-100%); }
+    .main { margin-left: 0; }
+    .stats-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-icon">🕌</div>
+    <h2>CRM PSB Ar-Rahmah</h2>
+    <p>Tahun Ajaran 2027/2028</p>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="nav-label">Menu Utama</div>
+    <a class="nav-item active" onclick="showView('dashboard')">
+      <span class="nav-icon">📊</span> Dashboard
+    </a>
+    <a class="nav-item" onclick="showView('pendaftar')">
+      <span class="nav-icon">👥</span> Data Pendaftar
+      <span class="nav-badge" id="navBadge">0</span>
+    </a>
+    <div class="nav-label">Unit Sekolah</div>
+    <a class="nav-item" onclick="filterUnit('PAUD')"><span class="nav-icon">🌸</span> PAUD</a>
+    <a class="nav-item" onclick="filterUnit('SDIT')"><span class="nav-icon">📖</span> SDIT</a>
+    <a class="nav-item" onclick="filterUnit('SMPIT')"><span class="nav-icon">🔬</span> SMPIT</a>
+    <a class="nav-item" onclick="filterUnit('SMAIT')"><span class="nav-icon">🎓</span> SMAIT</a>
+    <div class="nav-label">Data Khusus</div>
+    <a class="nav-item" onclick="showTab('reguler')"><span class="nav-icon">✏️</span> Reguler</a>
+    <a class="nav-item" id="navInden" onclick="showTab('inden')"><span class="nav-icon">📅</span> Inden
+      <span class="nav-badge" id="indenBadge" style="background:var(--gold);color:#333;">0</span>
+    </a>
+    <div class="nav-label">Tools</div>
+    <a class="nav-item" href="psb-landing-form.html" target="_blank"><span class="nav-icon">🔗</span> Form Publik</a>
+  </nav>
+  <div class="sidebar-footer">
+    Ar-Rahmah Sulawesi · Makassar
+  </div>
+</aside>
+
+<!-- MAIN -->
+<div class="main">
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div class="topbar-title" id="viewTitle">📊 Dashboard Overview</div>
+    <div class="topbar-right">
+      <button class="btn-sync" id="syncBtn" onclick="syncData()">
+        🔄 Sync Data
+      </button>
+      <div class="avatar">AR</div>
+    </div>
+  </header>
+
+  <!-- CONTENT -->
+  <div class="content">
+
+    <!-- STATS -->
+    <div class="stats-grid" id="statsGrid">
+      <div class="stat-card">
+        <div class="stat-icon blue">👥</div>
+        <div class="stat-info">
+          <div class="stat-val" id="statTotal">0</div>
+          <div class="stat-label">Total Pendaftar</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon blue">🆕</div>
+        <div class="stat-info">
+          <div class="stat-val" id="statBaru">0</div>
+          <div class="stat-label">Baru / Belum Diproses</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon yellow">📞</div>
+        <div class="stat-info">
+          <div class="stat-val" id="statDihubungi">0</div>
+          <div class="stat-label">Sudah Dihubungi</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon green">✅</div>
+        <div class="stat-info">
+          <div class="stat-val" id="statDiterima">0</div>
+          <div class="stat-label">Diterima</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon red">❌</div>
+        <div class="stat-info">
+          <div class="stat-val" id="statTidak">0</div>
+          <div class="stat-label">Tidak Lanjut</div>
+        </div>
+      </div>
+      <div class="stat-card" id="statIndenCard" style="display:none;">
+        <div class="stat-icon yellow">📅</div>
+        <div class="stat-info">
+          <div class="stat-val" id="statIndenTotal">0</div>
+          <div class="stat-label">Total Inden</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB INDICATOR -->
+    <div id="tabIndicator" style="display:none;margin-bottom:16px;padding:12px 18px;background:var(--gold-light);border:1px solid rgba(201,168,76,0.3);border-radius:12px;font-size:13px;font-weight:600;color:#8B6914;display:flex;align-items:center;gap:8px;">
+      📅 Menampilkan data <strong>Inden</strong> — pendaftar dengan rencana masuk tahun mendatang
+      <button onclick="showTab('reguler')" style="margin-left:auto;background:var(--gold);color:white;border:none;padding:6px 14px;border-radius:6px;font-size:12px;font-weight:700;cursor:pointer;">← Kembali ke Reguler</button>
+    </div>
+
+    <!-- FILTERS -->
+    <div class="filters-bar">
+      <div class="filter-search">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="Cari nama siswa, orang tua, no. reg..." oninput="renderTable()">
+      </div>
+      <select class="filter-select" id="filterUnit" onchange="renderTable()">
+        <option value="">Semua Unit</option>
+        <option>PAUD</option>
+        <option>SDIT</option>
+        <option>SMPIT</option>
+        <option>SMAIT</option>
+      </select>
+      <select class="filter-select" id="filterStatus" onchange="renderTable()">
+        <option value="">Semua Status</option>
+        <option>Baru</option>
+        <option>Dihubungi</option>
+        <option>Seleksi</option>
+        <option>Diterima</option>
+        <option>Tidak</option>
+      </select>
+      <select class="filter-select" id="filterGelombang" onchange="renderTable()">
+        <option value="">Semua Gelombang</option>
+        <option>Gelombang 1</option>
+        <option>Gelombang 2</option>
+        <option>Gelombang 3</option>
+      </select>
+      <select class="filter-select" id="filterSumber" onchange="renderTable()">
+        <option value="">Semua Sumber</option>
+        <option>Online Mandiri</option>
+        <option>Instagram</option>
+        <option>WhatsApp</option>
+        <option>Referral</option>
+        <option>Datang Langsung</option>
+        <option>Lainnya</option>
+      </select>
+      <select class="filter-select" id="filterTahunMasuk" onchange="renderTable()" style="display:none;">
+        <option value="">Semua Tahun Masuk</option>
+        <option>2028/2029</option>
+        <option>2029/2030</option>
+        <option>2030/2031</option>
+        <option>2031/2032</option>
+        <option>2032/2033</option>
+      </select>
+      <button class="btn-export" onclick="exportCSV()">📥 Export CSV</button>
+    </div>
+
+    <!-- TABLE -->
+    <div class="table-card">
+      <div class="table-header">
+        <h3>Data Pendaftar</h3>
+        <span class="table-count" id="tableCount">0 data</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th onclick="sortBy('nomorReg')">No. Reg ↕</th>
+              <th onclick="sortBy('timestamp')">Waktu Daftar ↕</th>
+              <th onclick="sortBy('namaSiswa')">Nama Siswa ↕</th>
+              <th>Unit</th>
+              <th id="thGelombang">Gelombang</th>
+              <th id="thTahunMasuk" style="display:none;" onclick="sortBy('tahunMasuk')">Tahun Masuk ↕</th>
+              <th onclick="sortBy('namaAyah')">Orang Tua</th>
+              <th>No. HP</th>
+              <th>Status</th>
+              <th onclick="sortBy('sumber')">Sumber ↕</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+        <div class="empty-state" id="emptyState" style="display:none;">
+          <div class="empty-icon">📭</div>
+          <p>Belum ada data pendaftar</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL DETAIL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="modal-header">
+      <div>
+        <h3 id="modalTitle">Detail Pendaftar</h3>
+        <p id="modalRegNum">No. Reg: —</p>
+      </div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="detail-grid" id="detailGrid"></div>
+      <div>
+        <div style="font-size:12px;font-weight:700;color:var(--gray-600);margin-bottom:10px;text-transform:uppercase;letter-spacing:0.8px;">Ubah Status</div>
+        <div class="status-changer" id="statusChanger"></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <a href="#" id="modalWaBtn" target="_blank" class="btn-modal-wa">💬 Hubungi via WA</a>
+      <button class="btn-modal-save" onclick="saveStatus()">💾 Simpan Status</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <span id="toastIcon">✅</span>
+  <span id="toastMsg">Status berhasil diperbarui</span>
+</div>
+
+<script>
+  // ── CONFIG ──
+  const WA_PAUD_SDIT   = '628114418911';   // WA PSB PAUD & SDIT
+  const WA_SMPIT_SMAIT = '6282346112228';  // WA PSB SMPIT & SMAIT
+  function getWANumber(unit) {
+    return (unit === 'SMPIT' || unit === 'SMAIT') ? WA_SMPIT_SMAIT : WA_PAUD_SDIT;
+  }
+
+  const GAS_URL = 'https://script.google.com/macros/s/AKfycbzZ--VLuwpE97zrpmSsMc1Qfzm97NLLmhiVdHvx6ckPZtSUwioQaofpjDEdk3cQaZl_/exec';
+
+  // ── STATE ──
+  let allData = [];
+  let allInden = [];
+  let activeTab = 'reguler';
+  let currentData = [];
+  let selectedRow = null;
+  let selectedStatus = '';
+  let sortField = 'timestamp';
+  let sortDir = 'desc';
+
+  // ── DEMO DATA (hapus setelah GAS terhubung) ──
+  const demoData = [
+    { nomorReg:'AR-27-P1234', timestamp:'01/01/2027 08.30', namaSiswa:'Muhammad Farhan Al-Ghifari', jenisKelamin:'Laki-laki', tempatLahir:'Makassar', tanggalLahir:'2022-03-15', asalSekolah:'-', namaAyah:'Ahmad Syarif', namaIbu:'Nur Hidayah', noHP:'08123456789', noHPAlt:'', alamat:'Jl. Raya Antang No.5, Makassar', pesan:'', unit:'PAUD', gelombang:'Gelombang 1', sumber:'Datang Langsung', status:'Baru' },
+    { nomorReg:'AR-27-S2345', timestamp:'02/01/2027 09.15', namaSiswa:'Aisyah Putri Ramadhani', jenisKelamin:'Perempuan', tempatLahir:'Gowa', tanggalLahir:'2019-07-20', asalSekolah:'TK Nurul Iman', namaAyah:'Rizal Fadlan', namaIbu:'Siti Aminah', noHP:'08234567890', noHPAlt:'08111222333', alamat:'Jl. Hertasning No.12, Makassar', pesan:'Ingin tahu program tahfidz', unit:'SDIT', gelombang:'Gelombang 1', sumber:'Instagram', status:'Dihubungi' },
+    { nomorReg:'AR-27-M3456', timestamp:'03/01/2027 10.00', namaSiswa:'Abdullah Zaki Habibi', jenisKelamin:'Laki-laki', tempatLahir:'Makassar', tanggalLahir:'2013-11-05', asalSekolah:'SDN Inpres Tallo', namaAyah:'Baharuddin', namaIbu:'Rahmawati', noHP:'08345678901', noHPAlt:'', alamat:'Jl. Perintis No.8, Makassar', pesan:'', unit:'SMPIT', gelombang:'Gelombang 1', sumber:'Referral', status:'Seleksi' },
+    { nomorReg:'AR-27-A4567', timestamp:'04/01/2027 11.30', namaSiswa:'Fatimah Azzahra Nasrun', jenisKelamin:'Perempuan', tempatLahir:'Bone', tanggalLahir:'2010-04-12', asalSekolah:'SMPN 1 Makassar', namaAyah:'Nasrun Hasyim', namaIbu:'Mariam', noHP:'08456789012', noHPAlt:'', alamat:'Jl. AP Pettarani No.77, Makassar', pesan:'Ada beasiswa?', unit:'SMAIT', gelombang:'Gelombang 1', sumber:'WhatsApp', status:'Diterima' },
+    { nomorReg:'AR-27-S5678', timestamp:'05/01/2027 13.00', namaSiswa:'Umar Zubair Alamsyah', jenisKelamin:'Laki-laki', tempatLahir:'Pare-pare', tanggalLahir:'2019-09-01', asalSekolah:'-', namaAyah:'Zubair Malik', namaIbu:'Hadijah', noHP:'08567890123', noHPAlt:'', alamat:'Jl. Tamalate No.3, Makassar', pesan:'', unit:'SDIT', gelombang:'Gelombang 2', sumber:'Online Mandiri', status:'Tidak' },
+  ];
+
+  const demoInden = [
+    { nomorInden:'AR-IDN-S1001', timestamp:'10/01/2027 09.00', namaSiswa:'Hasan Ibrahim Alwi', jenisKelamin:'Laki-laki', unit:'SDIT', tahunMasuk:'2028/2029', namaAyah:'Ibrahim Alwi', namaIbu:'Marwah', noHP:'08611000001', sumber:'Instagram', pesan:'', status:'Inden Baru' },
+    { nomorInden:'AR-IDN-P1002', timestamp:'11/01/2027 10.30', namaSiswa:'Zahra Putri Salim', jenisKelamin:'Perempuan', unit:'PAUD', tahunMasuk:'2029/2030', namaAyah:'Salim Hamid', namaIbu:'Nurul Fitri', noHP:'08611000002', sumber:'Referral', pesan:'Anak masih 2 tahun', status:'Inden Baru' },
+    { nomorInden:'AR-IDN-M1003', timestamp:'12/01/2027 14.15', namaSiswa:'Yusuf Al-Farisi', jenisKelamin:'Laki-laki', unit:'SMPIT', tahunMasuk:'2030/2031', namaAyah:'Farisi Hasan', namaIbu:'Aminah', noHP:'08611000003', sumber:'WhatsApp', pesan:'', status:'Inden Dikonfirmasi' },
+  ];
+
+  // ── INIT ──
+  document.addEventListener('DOMContentLoaded', () => {
+    allData = [...demoData];
+    allInden = [...demoInden];
+    updateStats();
+    renderTable();
+  });
+
+  // ── SYNC ──
+  async function syncData() {
+    const btn = document.getElementById('syncBtn');
+    btn.classList.add('loading');
+    btn.textContent = '⏳ Memuat...';
+    try {
+      const res = await fetch(GAS_URL + '?action=getAll');
+      const json = await res.json();
+      if (json.data && json.data.length > 0) {
+        allData = json.data;
+        showToast('✅', `${allData.length} data berhasil dimuat dari Google Sheets`);
+      } else {
+        showToast('ℹ️', 'Menggunakan data demo (GAS belum terhubung)');
+      }
+    } catch (e) {
+      showToast('ℹ️', 'Mode demo aktif — hubungkan GAS untuk data live');
+    }
+    btn.classList.remove('loading');
+    btn.textContent = '🔄 Sync Data';
+    updateStats();
+    renderTable();
+  }
+
+  // ── STATS ──
+  function updateStats() {
+    document.getElementById('statTotal').textContent = allData.length;
+    document.getElementById('statBaru').textContent = allData.filter(d => d.status === 'Baru').length;
+    document.getElementById('statDihubungi').textContent = allData.filter(d => d.status === 'Dihubungi').length;
+    document.getElementById('statDiterima').textContent = allData.filter(d => d.status === 'Diterima').length;
+    document.getElementById('statTidak').textContent = allData.filter(d => d.status === 'Tidak').length;
+    document.getElementById('navBadge').textContent = allData.length;
+    document.getElementById('indenBadge').textContent = allInden.length;
+    document.getElementById('statIndenTotal').textContent = allInden.length;
+  }
+
+  // ── FILTER & RENDER ──
+  function showTab(tab) {
+    activeTab = tab;
+    const isInden = tab === 'inden';
+
+    // toggle UI elements
+    document.getElementById('tabIndicator').style.display = isInden ? 'flex' : 'none';
+    document.getElementById('statIndenCard').style.display = isInden ? 'flex' : 'none';
+    document.getElementById('filterGelombang').style.display = isInden ? 'none' : '';
+    document.getElementById('filterTahunMasuk').style.display = isInden ? '' : 'none';
+    document.getElementById('thGelombang').style.display = isInden ? 'none' : '';
+    document.getElementById('thTahunMasuk').style.display = isInden ? '' : 'none';
+    document.getElementById('viewTitle').textContent = isInden
+      ? '📅 Data Inden — Pendaftar Tahun Mendatang'
+      : '📊 Dashboard Overview';
+
+    // reset filters
+    document.getElementById('filterUnit').value = '';
+    document.getElementById('filterStatus').value = '';
+    document.getElementById('filterGelombang').value = '';
+    document.getElementById('filterTahunMasuk').value = '';
+    document.getElementById('searchInput').value = '';
+
+    renderTable();
+  }
+
+  function filterUnit(unit) {
+    document.getElementById('filterUnit').value = unit;
+    renderTable();
+  }
+
+  function renderTable() {
+    const search = document.getElementById('searchInput').value.toLowerCase();
+    const unit = document.getElementById('filterUnit').value;
+    const status = document.getElementById('filterStatus').value;
+    const gel = document.getElementById('filterGelombang').value;
+    const sumber = document.getElementById('filterSumber').value;
+
+    const tahunMasuk = document.getElementById('filterTahunMasuk').value;
+    const sourceData = activeTab === 'inden' ? allInden : allData;
+
+    currentData = sourceData.filter(d => {
+      const matchSearch = !search ||
+        d.namaSiswa?.toLowerCase().includes(search) ||
+        d.namaAyah?.toLowerCase().includes(search) ||
+        d.namaIbu?.toLowerCase().includes(search) ||
+        d.noHP?.includes(search) ||
+        (d.nomorReg||d.nomorInden||'').toLowerCase().includes(search);
+      const matchUnit = !unit || d.unit === unit;
+      const matchStatus = !status || d.status === status;
+      const matchGel = activeTab === 'inden' ? true : (!gel || d.gelombang === gel);
+      const matchSumber = !sumber || d.sumber === sumber;
+      const matchTahun = activeTab !== 'inden' ? true : (!tahunMasuk || d.tahunMasuk === tahunMasuk);
+      return matchSearch && matchUnit && matchStatus && matchGel && matchSumber && matchTahun;
+    });
+
+    // Sort
+    currentData.sort((a, b) => {
+      let va = a[sortField] || ''; let vb = b[sortField] || '';
+      return sortDir === 'asc' ? va.localeCompare(vb) : vb.localeCompare(va);
+    });
+
+    const tbody = document.getElementById('tableBody');
+    document.getElementById('tableCount').textContent = `${currentData.length} data`;
+
+    if (currentData.length === 0) {
+      tbody.innerHTML = '';
+      document.getElementById('emptyState').style.display = 'block';
+      return;
+    }
+    document.getElementById('emptyState').style.display = 'none';
+
+    tbody.innerHTML = currentData.map((d, i) => `
+      <tr>
+        <td><span class="td-reg" style="${activeTab==='inden'?'background:var(--gold-light);color:#8B6914;':''}">${activeTab==='inden'?d.nomorInden:d.nomorReg}</span></td>
+        <td style="font-size:12px;color:var(--gray-400);">${d.timestamp}</td>
+        <td>
+          <div style="font-weight:600;color:var(--dark);">${d.namaSiswa}</div>
+          <div style="font-size:11px;color:var(--gray-400);">${d.jenisKelamin}${d.tempatLahir?' · '+d.tempatLahir:''}</div>
+        </td>
+        <td><span class="unit-badge unit-${d.unit}">${d.unit}</span></td>
+        <td style="font-size:12px;">${activeTab==='inden' ? '<span style="background:var(--gold-light);color:#8B6914;font-size:11px;font-weight:700;padding:3px 8px;border-radius:100px;">'+d.tahunMasuk+'</span>' : d.gelombang}</td>
+        <td>
+          <div style="font-weight:600;">${d.namaAyah}</div>
+          <div style="font-size:11px;color:var(--gray-400);">${d.namaIbu}</div>
+        </td>
+        <td style="font-size:13px;">${d.noHP}</td>
+        <td>
+          <button class="status-badge status-${d.status.replace(' ','-')}" onclick="openModal(${allData.indexOf(d)})">
+            ${statusIcon(d.status)} ${d.status}
+          </button>
+        </td>
+        <td style="font-size:12px;">${sumberIcon(d.sumber)} ${d.sumber||'—'}</td>
+        <td>
+          <a href="https://wa.me/${(d.noHP||'').replace(/\D/g,'')}?text=${activeTab==='inden'?buildWAMsgInden(d):buildWAMsg(d)}" target="_blank" class="action-btn wa">💬 WA</a>
+          <button class="action-btn" onclick="openModal(${activeTab==='inden'?allInden.indexOf(d):allData.indexOf(d)}, '${activeTab==='inden'?'inden':'reguler'}")">👁 Detail</button>
+        </td>
+      </tr>
+    `).join('');
+  }
+
+  function statusIcon(s) {
+    return {Baru:'🆕', Dihubungi:'📞', Seleksi:'🔍', Diterima:'✅', Tidak:'❌'}[s] || '•';
+  }
+
+  function sumberIcon(s) {
+    const icons = {'Online Mandiri':'🌐','Instagram':'📱','WhatsApp':'💬','Referral':'🤝','Datang Langsung':'🏫','Lainnya':'➕'};
+    return icons[s] || '—';
+  }
+
+  function sortBy(field) {
+    if (sortField === field) sortDir = sortDir === 'asc' ? 'desc' : 'asc';
+    else { sortField = field; sortDir = 'asc'; }
+    renderTable();
+  }
+
+  // ── MODAL ──
+  function openModal(idx, tab) {
+    selectedRow = idx;
+    const isInden = (tab||activeTab) === 'inden';
+    const d = isInden ? allInden[idx] : allData[idx];
+    if (!d) return;
+    selectedStatus = d.status;
+
+    document.getElementById('modalTitle').textContent = d.namaSiswa;
+    const isIndenModal = (tab||activeTab) === 'inden';
+    document.getElementById('modalRegNum').textContent = isIndenModal ? `No. Inden: ${d.nomorInden} · ${d.unit} · Masuk ${d.tahunMasuk}` : `No. Reg: ${d.nomorReg} · ${d.unit} · ${d.gelombang||''}`;    
+
+    document.getElementById('detailGrid').innerHTML = `
+      <div class="detail-item"><div class="dlabel">Jenis Kelamin</div><div class="dval">${d.jenisKelamin}</div></div>
+      ${!isIndenModal ? `<div class='detail-item'><div class='dlabel'>Tempat, Tgl Lahir</div><div class='dval'>${d.tempatLahir||'-'}, ${d.tanggalLahir||'-'}</div></div>` : `<div class='detail-item'><div class='dlabel'>Rencana Tahun Masuk</div><div class='dval' style='color:#8B6914;font-weight:700;'>📅 ${d.tahunMasuk}</div></div>`}
+      <div class="detail-item"><div class="dlabel">Asal Sekolah</div><div class="dval">${d.asalSekolah || '-'}</div></div>
+      <div class="detail-item"><div class="dlabel">Waktu Daftar</div><div class="dval">${d.timestamp}</div></div>
+      <div class="detail-item"><div class="dlabel">Nama Ayah / Wali</div><div class="dval">${d.namaAyah}</div></div>
+      <div class="detail-item"><div class="dlabel">Nama Ibu</div><div class="dval">${d.namaIbu}</div></div>
+      <div class="detail-item"><div class="dlabel">No. HP</div><div class="dval">${d.noHP}${d.noHPAlt ? ' / ' + d.noHPAlt : ''}</div></div>
+      <div class="detail-item"><div class="dlabel">Sumber Daftar</div><div class="dval">${sumberIcon(d.sumber)} ${d.sumber||'—'}</div></div>
+      <div class="detail-item full"><div class="dlabel">Alamat</div><div class="dval">${d.alamat}</div></div>
+      ${d.pesan ? `<div class="detail-item full"><div class="dlabel">Pesan / Pertanyaan</div><div class="dval">${d.pesan}</div></div>` : ''}
+    `;
+
+    const isIndenStatuses = (tab||activeTab) === 'inden';
+    const statuses = isIndenStatuses
+      ? ['Inden Baru', 'Inden Dikonfirmasi', 'Inden Batal']
+      : ['Baru', 'Dihubungi', 'Seleksi', 'Diterima', 'Tidak'];
+    document.getElementById('statusChanger').innerHTML = statuses.map(s => `
+      <button class="status-btn ${s === selectedStatus ? 'selected' : ''}" onclick="selectStatus('${s}', this)">${statusIcon(s)} ${s}</button>
+    `).join('');
+
+    const waMsg = buildWAMsg(d);
+    document.getElementById('modalWaBtn').href = `https://wa.me/${d.noHP.replace(/\D/g,'')}?text=${waMsg}`;
+
+    document.getElementById('modalOverlay').classList.add('show');
+  }
+
+  function closeModal(e) {
+    if (!e || e.target === document.getElementById('modalOverlay')) {
+      document.getElementById('modalOverlay').classList.remove('show');
+    }
+  }
+
+  function selectStatus(status, btn) {
+    selectedStatus = status;
+    document.querySelectorAll('.status-btn').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+  }
+
+  async function saveStatus() {
+    if (selectedRow === null) return;
+    const isIndenSave = activeTab === 'inden';
+    if (isIndenSave) {
+      allInden[selectedRow].status = selectedStatus;
+      try {
+        await fetch(GAS_URL, { method:'POST', mode:'no-cors', headers:{'Content-Type':'application/json'},
+          body: JSON.stringify({ action:'updateIndenStatus', nomorInden: allInden[selectedRow].nomorInden, status: selectedStatus }) });
+      } catch(e) {}
+      const nama = allInden[selectedRow].namaSiswa;
+      closeModal(); updateStats(); renderTable();
+      showToast('✅', `Status inden ${nama} diperbarui ke: ${selectedStatus}`);
+    } else {
+      allData[selectedRow].status = selectedStatus;
+      try {
+        await fetch(GAS_URL, { method:'POST', mode:'no-cors', headers:{'Content-Type':'application/json'},
+          body: JSON.stringify({ action:'updateStatus', nomorReg: allData[selectedRow].nomorReg, status: selectedStatus }) });
+      } catch(e) {}
+      const nama = allData[selectedRow].namaSiswa;
+      closeModal(); updateStats(); renderTable();
+      showToast('✅', `Status ${nama} diperbarui ke: ${selectedStatus}`);
+    }
+  }
+
+  // ── WA MSG ──
+  function buildWAMsg(d) {
+    const msg = `Assalamu'alaikum Bapak/Ibu *${d.namaAyah}*,\n\nKami dari Tim PSB Ar-Rahmah Sulawesi.\n\nPutra/putri Anda *${d.namaSiswa}* telah terdaftar sebagai calon siswa ${d.unit} Ar-Rahmah (${d.gelombang}).\n\n📋 No. Registrasi: *${d.nomorReg}*\n\nKami ingin menginformasikan langkah selanjutnya. Apakah Bapak/Ibu ada waktu untuk kami hubungi?\n\nJazakumullah khairan.`;
+    return encodeURIComponent(msg);
+  }
+
+  function buildWAMsgInden(d) {
+    const msg = `Assalamu'alaikum Bapak/Ibu *${d.namaAyah}*,\n\nKami dari Tim PSB Ar-Rahmah Sulawesi.\n\nPendaftaran inden putra/putri Anda *${d.namaSiswa}* untuk masuk ${d.unit} Ar-Rahmah pada Tahun Ajaran *${d.tahunMasuk}* telah tercatat.\n\n📅 No. Inden: *${d.nomorInden}*\n\nKami akan menghubungi kembali saat mendekati tahun ajaran tersebut. Jazakumullah khairan.`;
+    return encodeURIComponent(msg);
+  }
+
+  // ── EXPORT ──
+  function exportCSV() {
+    const headers = ['No. Reg','Waktu Daftar','Nama Siswa','JK','TTL','Asal Sekolah','Unit','Gelombang','Nama Ayah','Nama Ibu','No. HP','Alamat','Sumber Daftar','Status'];
+    const rows = currentData.map(d => [
+      d.nomorReg, d.timestamp, d.namaSiswa, d.jenisKelamin,
+      `${d.tempatLahir} ${d.tanggalLahir}`, d.asalSekolah,
+      d.unit, d.gelombang, d.namaAyah, d.namaIbu, d.noHP, d.alamat, d.sumber, d.status
+    ]);
+    const csv = [headers, ...rows].map(r => r.map(v => `"${(v||'').replace(/"/g,'""')}"`).join(',')).join('\n');
+    const a = document.createElement('a');
+    a.href = 'data:text/csv;charset=utf-8,\uFEFF' + encodeURIComponent(csv);
+    a.download = `PSB-ArRahmah-2027-${new Date().toLocaleDateString('id-ID').replace(/\//g,'-')}.csv`;
+    a.click();
+    showToast('📥', 'File CSV berhasil diunduh');
+  }
+
+  // ── TOAST ──
+  function showToast(icon, msg) {
+    document.getElementById('toastIcon').textContent = icon;
+    document.getElementById('toastMsg').textContent = msg;
+    const t = document.getElementById('toast');
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 3500);
+  }
+
+  function showView(view) {
+    document.getElementById('viewTitle').textContent = view === 'dashboard' ? '📊 Dashboard Overview' : '👥 Data Pendaftar';
+  }
+</script>
+</body>
+</html>
